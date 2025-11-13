@@ -1,0 +1,40 @@
+
+%%%%%%%%%%%%%%%%%%%
+%%%%% Handels stagedirections
+%%%%%%%%%%%%%%%%%%%
+
+\NewDocumentCommand{\StageDir}{m}{
+  \stepcounter{stagedirection}
+  \ifnum\value{stagedirection}=1
+    \vspace*{25pt}
+  \else
+    \vspace*{5pt}
+  \fi
+  \noindent
+  \begin{center}
+        \begin{nolinenumbers}
+    \begin{minipage}{0.8\textwidth}
+        \centering
+        {\fontsize{10pt}{14pt}\selectfont\textit{[#1]}}
+    \end{minipage}
+          \end{nolinenumbers}
+  \end{center}
+  \ifnum\value{stagedirection}=1
+    \vspace*{2pt}
+  \else
+    \vspace*{1pt}
+  \fi
+}
+
+\NewDocumentCommand{\EndStageDir}{m}{
+  \vspace*{15pt}
+  \noindent
+  \begin{center}
+        \begin{nolinenumbers}
+    \begin{minipage}{0.8\textwidth}
+        \centering
+        {\fontsize{10pt}{14pt}\selectfont\textit{[#1]}}
+    \end{minipage}
+          \end{nolinenumbers}
+  \end{center}
+}

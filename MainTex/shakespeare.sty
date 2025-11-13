@@ -1,0 +1,154 @@
+\ProvidesPackage{shakespeare}[2025/07/31 Play typesetting tools]
+
+\RequirePackage{xparse}
+\RequirePackage{setspace}
+\RequirePackage{enumitem}
+
+\RequirePackage{xcolor}
+
+\RequirePackage{tocloft}
+
+% Make section entries (e.g., Act N, Scene M) normal font, not bold
+\renewcommand{\cftsecfont}{}
+\renewcommand{\cftsecpagefont}{}
+\setlength{\cftbeforesecskip}{2pt} % default is usually 6pt, adjust as needed
+
+% Scene structure
+\newcounter{act}
+\newcounter{scene}[act]  % scene resets when act increments
+\newcounter{stagedirection}[act]
+
+\newif\iffirstscene
+\firstscenetrue
+
+% Flags for book start and first page of scene
+\newif\ifbookstarted
+\bookstartedfalse
+
+
+\newcommand{\Act}{\stepcounter{act}\prologuefalse}
+
+\newlength{\actwidth}
+\newcommand{\PrintAct}[1]{%
+  \settowidth{\actwidth}{\textbf{#1}}%
+  \makebox[0pt][l]{\hspace{-\actwidth}\textbf{#1}\quad}%
+}
+
+
+
+\newif\iffirstsceneever
+\firstsceneevertrue
+
+\newif\ifprologue
+\prologuefalse
+
+\newcommand{\Scene}{%
+\iffirstsceneever
+ \firstsceneeverfalse
+\else
+ \EndScene
+\fi
+  \stepcounter{scene}%
+  \cleardoublepage
+  \begin{nolinenumbers}
+  \makebox[\textwidth][c]{%
+  \fontsize{31pt}{30pt}\selectfont\headings{Act \theact, Scene \thescene}\par
+}
+    \vspace*{25pt}
+    \thispagestyle{plain}
+  \end{nolinenumbers}
+  \resetlinenumber
+  % TOC entries
+  \settowidth{\actwidth}{\textbf{Act \theact,}}
+  \ifnum\value{scene}=1
+  \ifprologue
+    \addcontentsline{toc}{subsection}{Scene \thescene}%
+  \else
+    \addcontentsline{toc}{subsection}{\protect\PrintAct{Act \theact,\;\ }Scene \thescene}%
+    \firstscenefalse
+    \fi
+  \else
+    \addcontentsline{toc}{subsection}{Scene \thescene}%
+  \fi
+}
+
+\newcommand{\Prologue}{%
+\iffirstsceneever
+ \firstsceneeverfalse
+\else
+ \EndScene
+\fi
+  \cleardoublepage
+  \begin{nolinenumbers}
+  \makebox[\textwidth][c]{%
+  \fontsize{31pt}{30pt}\selectfont\headings{Act \theact, Prologue}\par
+}
+    \vspace*{25pt}
+    \thispagestyle{plain}
+  \end{nolinenumbers}
+  \resetlinenumber
+  % TOC entries
+  \settowidth{\actwidth}{\textbf{Act \theact,}}
+    \addcontentsline{toc}{subsection}{\protect\PrintAct{Act \theact,\;\ }Prologue}%
+    \firstscenefalse
+    \prologuetrue
+}
+
+\input{frontmatter}
+
+\setlength{\parskip}{0pt}  % 1em vertical space between paragraphs
+
+% Dialogue
+\NewDocumentCommand{\Character}{m}{
+\vspace*{5pt}
+\ifinsplit
+    \gdef\linenosuffix{a}%
+\fi
+\par
+\begin{nolinenumbers}
+\noindent\fontsize{11pt}{18pt}\selectfont\textit{\textbf{#1.}}\quad \par
+\end{nolinenumbers}
+\ifinsplit
+    \addtocounter{linenumber}{-1}
+    \gdef\linenosuffix{b}%
+    \hspace{\splitwidth}
+    \insplitfalse
+\else
+    \par
+\fi
+}
+
+\input{stagedirs}
+
+%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%
+
+\RequirePackage{pgfornament}
+
+\newcommand{\EndScene}{%
+  \begin{nolinenumbers}
+  \begin{center}
+    \pgfornament[width=2cm]{87} % You can pick another number from the pgfornament catalog
+  \end{center}
+  \end{nolinenumbers}
+}
+
+
+%%%%%%%%%%%%%%%%%%%
+
+\input{headersfooters}
+
+\input{scenebegin}
+
+\input{geometry}
+
+\input{linenumbers}
+
+\setlength{\parindent}{10pt}
+
+\input{explanations}
+%%%%%%%%%%%%%%%%%%%%%
+%Main text
+\AtBeginDocument{%
+  \fontsize{11pt}{19pt}\selectfont
+}

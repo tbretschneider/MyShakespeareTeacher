@@ -1,0 +1,37 @@
+\RequirePackage[right]{lineno}
+
+% Hook for suffixes (default empty)
+\newcommand{\linenosuffix}{}
+
+% Redefine line number display to support suffixes
+\renewcommand{\thelinenumber}{%
+  \arabic{linenumber}%
+  \ifx\linenosuffix\@empty
+  \else
+    \rlap{\linenosuffix}%
+    \gdef\linenosuffix{}%
+  \fi
+}
+
+% Boolean flag for whether we're in a split state
+\newif\ifinsplit
+\insplitfalse
+
+% \split command sets 'a' and activates split mode
+
+\newbox{\splitbox}
+\newlength{\splitwidth}
+
+\def\split#1\par{%
+  \gdef\linenosuffix{a}%
+  \insplittrue
+  \par
+    #1%
+  \sbox{\splitbox}{#1}
+  \setlength{\splitwidth}{\wd\splitbox}
+}
+
+
+\setlength\linenumbersep{-20pt}
+
+\renewcommand{\linenumberfont}{\normalfont\small\bfseries\color{gray}}

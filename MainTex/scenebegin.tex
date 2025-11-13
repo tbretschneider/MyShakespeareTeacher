@@ -1,0 +1,27 @@
+% Reset firstscene flag at the end of every page so header appears on subsequent pages
+
+\newcommand{\PrintCharacters}[1]{%
+  \vspace*{2pt}
+  \begin{nolinenumbers}
+    {\centering
+      {\fontsize{11pt}{15pt}\selectfont CHARACTERS\par}
+      \vspace*{3pt}
+      {\fontsize{12pt}{14.4pt}\selectfont\centering #1\par}
+      \vspace*{18pt}
+    }
+  \end{nolinenumbers}
+}
+
+
+\newcommand{\PrintSummary}[1]{%
+    \vspace*{2pt}
+\begin{nolinenumbers}
+ \fontsize{12pt}{14.4pt}\selectfont{ \centering
+    SUMMARY \par}
+    \vspace*{3pt}
+    {\fontsize{11pt}{15pt}\selectfont
+  \noindent #1}
+  \end{nolinenumbers}
+  
+  \vspace*{5pt}
+}

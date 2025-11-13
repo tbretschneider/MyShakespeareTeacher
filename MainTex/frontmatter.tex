@@ -1,0 +1,127 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%% First cover 
+
+
+\newcommand{\FirstCover}{%
+  \cleardoublepage
+  \pagenumbering{roman}%
+  \setcounter{page}{1}%
+  \vspace*{3cm}%
+  {\centering
+    {\Large \headings{\@title} \par}%
+  }%
+  \vspace*{\fill}%
+  \thispagestyle{empty}%
+  \newpage
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%% Second cover %%%%%%%%%%%%%%%
+
+
+\newcommand{\SecondCover}{%
+  \cleardoublepage
+  \null
+  \thispagestyle{empty}
+    \vspace*{4cm}
+    \begin{center}
+      {\fontsize{40pt}{16pt}\headings{\@title}}
+
+      \vspace{2cm}
+      {\Large from myShakespeare}
+
+      \vspace{2cm}
+      \includegraphics[width=0.2\textwidth]{example-image}
+
+      \vspace{1.5cm}
+      {\fontsize{18pt}{16pt} \headings{\@author}}
+    \end{center}
+      \thispagestyle{empty}
+  \newpage
+}
+
+\newcommand{\Contents}{%
+  \thispagestyle{plain}
+  
+  \vspace*{\fill} % flexible vertical space before content
+  
+  {\flushleft
+    \small
+    Copyright © 2025 by XXX\\
+    All rights reserved.\\
+    Interior Design by Elisabeth Heissler Design\\
+    Cover Design by\\
+    Illustrated by XXX
+
+    \vspace{1em}
+
+    No part of this book may be reproduced in any form or by any electronic or mechanical means, including information storage and retrieval systems, without written permission from the author, except for the use of brief quotations in a book review.
+
+    \vspace{1em}
+
+    ISBN: XXX-XXXXXXXXXX
+  }
+  
+  \newpage
+  \begin{center}\fontsize{20pt}{16pt}\headings{Contents}\end{center}
+  \vspace{2cm}
+  \tableofcontents
+  \newpage
+}
+
+\renewcommand{\cftdot}{\textcolor{lightgray}{.}}
+\RequirePackage{titlesec}
+
+
+\renewcommand{\cfttoctitlefont}{}
+\renewcommand{\contentsname}{}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{0pt}
+
+
+% Redefine the table of contents heading using titlesec
+\titleformat{\section}[block] % Section-level heading, used by \tableofcontents
+  {\centering\fontsize{20pt}{16pt}}                % Center the whole title
+  {}                          % No label
+  {0pt}                       % No separation
+  {\headings}                 % Our font wrapper
+
+
+% Front matter environments
+\newcommand{\Intro}[1]{
+  \newpage
+    \thispagestyle{plain}
+  \section*{Introduction}
+  \vspace*{30pt}
+  \addcontentsline{toc}{subsection}{\protect\itshape Introduction}
+  #1
+}
+
+\newcommand{\AboutEdition}[1]{
+  \newpage
+    \thispagestyle{plain}
+  \section*{About This Edition}
+    \vspace*{30pt}
+  \addcontentsline{toc}{subsection}{\protect\itshape About This Edition}
+  #1
+}
+
+\newcommand{\DramatisPersonae}[1]{
+  \newpage
+    \thispagestyle{plain}
+
+  \section*{Dramatis Personae}
+  \addcontentsline{toc}{subsection}{\protect\itshape Dramatis Personae}
+  #1
+  
+    \cleardoublepage
+  \pagenumbering{arabic}
+  \setcounter{page}{1}
+  \addtocontents{toc}{\vskip 10pt}  % or however much space you want
+
+}
+
+
+% Dramatis Personae helper
+\newcommand{\CharacterDesc}[2]{\textbf{#1.} #2\\[0.5em]}

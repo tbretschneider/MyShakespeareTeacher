@@ -1,0 +1,13 @@
+%%%%%%%%%%%%%%%%%% Glossary terms
+
+%\RequirePackage{stackengine}
+\RequirePackage{xcolor}
+
+\usetikzlibrary{positioning}
+
+\newcommand{\explain}[2]{%
+  \tikz[baseline=(base)]{
+    \node[inner sep=0pt, outer sep=0pt] (base) {\textbf{#1}};
+    \node[below=1pt of base, align=center, font=\scriptsize\color{gray}, yshift=-0.2ex] {#2};
+  }%
+}

@@ -1,0 +1,64 @@
+
+% Load necessary packages
+\RequirePackage{tikz}
+\RequirePackage{fancyhdr}
+
+% Define a length for the radius (optional, for easy tuning)
+\newlength{\pageNumOuterRadius}
+\setlength{\pageNumOuterRadius}{0.45cm}
+\newlength{\pageNumInnerRadius}
+\setlength{\pageNumInnerRadius}{0.35cm}
+
+% Define the fancy page number command
+\newcommand{\fancyPageNumber}[1]{%
+  \begin{tikzpicture}[baseline=(number.base)]
+    \draw[very thick, gray!30] (0,0) circle (\pageNumOuterRadius);
+    \fill[gray!30] (0,0) circle (\pageNumInnerRadius);
+    \node[text=black] (number) at (0,0) {\small #1};
+  \end{tikzpicture}%
+}
+
+% Setup default page style to use fancyhdr with centered fancy page number
+\fancypagestyle{shakespeare}{%
+  \fancyhf{} % clear header and footer
+  \fancyfoot[C]{\fancyPageNumber{\thepage}}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+% Optionally set this style as default:
+\AtBeginDocument{%
+  \pagestyle{shakespeare}
+}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\fancyPageNumber{\thepage}}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+
+
+\RequirePackage{etoolbox}
+\RequirePackage{everypage}
+
+
+% Command to start the book content (to be called in .tex)
+\newcommand{\startbook}{%
+  \bookstartedtrue
+  \setcounter{page}{1}%
+  \pagenumbering{arabic}%
+  \pagestyle{shakespeare}%
+}
+
+
+% Define the custom pagestyle 'shakespeare'
+\fancypagestyle{shakespeare}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\fancyPageNumber{\thepage}}%
+  \fancyhead[CE]{\MakeUppercase{\@title}}% <-- uppercase here 
+  \fancyhead[CO]{%
+        ACT \theact, SCENE \thescene
+  }%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
