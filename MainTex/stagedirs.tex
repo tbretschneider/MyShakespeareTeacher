@@ -3,38 +3,49 @@
 %%%%% Handels stagedirections
 %%%%%%%%%%%%%%%%%%%
 
-\NewDocumentCommand{\StageDir}{m}{
-  \stepcounter{stagedirection}
+\NewDocumentCommand{\StageDir}{m}{%
+  \stepcounter{stagedirection}%
+  % Top vertical space
   \ifnum\value{stagedirection}=1
-    \vspace*{25pt}
+    \vspace{25pt}%
+    \Needspace{2cm}
   \else
-    \vspace*{5pt}
+    \vspace{5pt}%
   \fi
-  \noindent
-  \begin{center}
-        \begin{nolinenumbers}
-    \begin{minipage}{0.8\textwidth}
-        \centering
-        {\fontsize{10pt}{14pt}\selectfont\textit{[#1]}}
+
+  % Disable line numbers and center the box
+  \begin{nolinenumbers}
+    \noindent
+    \hfill
+    \begin{minipage}{0.96\textwidth}
+      \centering
+      \fontsize{10pt}{14pt}\selectfont\itshape
+      [#1]
     \end{minipage}
-          \end{nolinenumbers}
-  \end{center}
+    \hfill\null
+  \end{nolinenumbers}
+
+  % Bottom vertical space
   \ifnum\value{stagedirection}=1
-    \vspace*{2pt}
+    \vspace{2pt}%
   \else
-    \vspace*{1pt}
+    \vspace{1pt}%
   \fi
 }
 
+\NewDocumentCommand{\InLineStageDir}{m}{
+ \textit{[#1]}
+}
+
 \NewDocumentCommand{\EndStageDir}{m}{
-  \vspace*{15pt}
-  \noindent
-  \begin{center}
+  \vspace{15pt}
         \begin{nolinenumbers}
+    \noindent
+  \hfill
     \begin{minipage}{0.8\textwidth}
         \centering
         {\fontsize{10pt}{14pt}\selectfont\textit{[#1]}}
     \end{minipage}
+        \hfill\null
           \end{nolinenumbers}
-  \end{center}
 }

@@ -1,36 +1,43 @@
 \documentclass{shakespeare}
 
-\title{The Tragedy of Macbeth}
+%\title{The Tragedy of Macbeth}
+
+\newtoggle{bigcover}
+\newtoggle{headertitle}
+\newtoggle{smallcover}
+
+% Define the nicely formatted title
+\newcommand{\formattedmacbeth}{%
+  \Art{T}he \Art{T}ragedy of \Art{M}acbeth%
+}
+
+% Define the nicely formatted title
+\newcommand{\formattedmacbethbreak}{%
+  \Art{T}he\\ \Art{T}ragedy of\\ \Art{M}acbeth%
+}
+
+
+\newcommand{\titlespecial}{%
+  \iftoggle{bigcover}{\formattedmacbethbreak}{}%
+  \iftoggle{headertitle}{The Tragedy of Macbeth}{}%
+  \iftoggle{smallcover}{\formattedmacbeth}{}%
+}
+
+\newcommand{\titleimage}{\includegraphics[width=0.2\textwidth]{
+./images/MySh_Logo-Macbeth_black.png}}
+
+
 \author{William Shakespeare}
 
 \begin{document}
 
-\FirstCover
+%\FirstCover
 
-\SecondCover
+%\SecondCover
 
 \Contents
 
-\Intro{
-Macbeth is one of Shakespeare’s most powerful and enduring tragedies.\\
-This edition aims to provide a reading experience faithful to the original staging and verse.
-}
-
-\AboutEdition{
-This edition has been formatted for print and digital performance use.\\
-Typography and layout have been optimized for readability and flow.
-}
-
-\DramatisPersonae{
-\CharacterDesc{MACBETH}{Thane of Glamis and Cawdor, a general in the king's army.}
-\CharacterDesc{LADY MACBETH}{His ambitious wife.}
-\CharacterDesc{DUNCAN}{King of Scotland.}
-\CharacterDesc{MACDUFF}{A Scottish nobleman opposed to Macbeth.}
-\CharacterDesc{BANQUO}{A general and Macbeth's friend.}
-\CharacterDesc{WITCHES}{Three prophetic sisters.}
-\CharacterDesc{OTHERS}{Messengers, soldiers, servants, nobles, and ghosts.}
-}
-
+\input{startromeo}
 
 % Start the play
 \cleardoublepage
@@ -38,8 +45,6 @@ Typography and layout have been optimized for readability and flow.
 
 \linenumbers
 
-\input{playscript}
-
-
+\input{playscriptmacbeth}
 
 \end{document}

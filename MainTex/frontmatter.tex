@@ -2,17 +2,19 @@
 %%%%%%%%% First cover 
 
 
+
 \newcommand{\FirstCover}{%
-  \cleardoublepage
+\toggletrue{smallcover}
+\cleardoublepage
   \pagenumbering{roman}%
   \setcounter{page}{1}%
-  \vspace*{3cm}%
+  \vspace*{2cm}\par
   {\centering
-    {\Large \headings{\@title} \par}%
+    {\fontsize{15pt}{37pt}\selectfont \titlespecial \par}%
   }%
-  \vspace*{\fill}%
   \thispagestyle{empty}%
   \newpage
+\togglefalse{smallcover}
 }
 
 
@@ -21,12 +23,13 @@
 
 
 \newcommand{\SecondCover}{%
-  \cleardoublepage
+\toggletrue{bigcover}
+\cleardoublepage
   \null
   \thispagestyle{empty}
-    \vspace*{4cm}
+    \vspace{1.5cm}
     \begin{center}
-      {\fontsize{40pt}{16pt}\headings{\@title}}
+      {\fontsize{40pt}{16pt}\selectfont\titlespecial }
 
       \vspace{2cm}
       {\Large from myShakespeare}
@@ -35,49 +38,53 @@
       \includegraphics[width=0.2\textwidth]{example-image}
 
       \vspace{1.5cm}
-      {\fontsize{18pt}{16pt} \headings{\@author}}
+      {\fontsize{24pt}{16pt}\selectfont \Art{W}illiam \Art{S}hakespeare}
     \end{center}
       \thispagestyle{empty}
-  \newpage
+      \togglefalse{bigcover}
 }
 
 \newcommand{\Contents}{%
-  \thispagestyle{plain}
+\cleardoublepage
+%  \thispagestyle{plain}
+%  \vfill % flexible vertical space before content
+%  {\flushleft
+%    \small
+%    Copyright © 2025 by XXX\\
+%    All rights reserved.\\
+%    Interior Design by Elisabeth Heissler Design\\
+%    Cover Design by\\
+%    Illustrated by XXX
+%
+%    \vspace{1em}
+%
+%
+%    No part of this book may be reproduced in any form or by any electronic or mechanical means, including information storage and retrieval systems, without written permission from the author, except for the use of brief quotations in a book review.
+%
+%    \vspace{1em}
+%
+%    ISBN: XXX-XXXXXXXXXX
+%  }
   
-  \vspace*{\fill} % flexible vertical space before content
-  
-  {\flushleft
-    \small
-    Copyright © 2025 by XXX\\
-    All rights reserved.\\
-    Interior Design by Elisabeth Heissler Design\\
-    Cover Design by\\
-    Illustrated by XXX
-
-    \vspace{1em}
-
-    No part of this book may be reproduced in any form or by any electronic or mechanical means, including information storage and retrieval systems, without written permission from the author, except for the use of brief quotations in a book review.
-
-    \vspace{1em}
-
-    ISBN: XXX-XXXXXXXXXX
-  }
-  
-  \newpage
-  \begin{center}\fontsize{20pt}{16pt}\headings{Contents}\end{center}
-  \vspace{2cm}
+ % \clearpage
+  \begin{center}\fontsize{23pt}{28pt}\selectfont\Art{C}ontents\end{center}
+  \vspace{1cm}
   \tableofcontents
-  \newpage
 }
 
-\renewcommand{\cftdot}{\textcolor{lightgray}{.}}
+\renewcommand{\cftdot}{\textcolor{lightgray}{\fontsize{8pt}{8pt}\selectfont.}}
 \RequirePackage{titlesec}
+
+%\renewcommand{\cftpagefont}{\fontsize{10}{12}\selectfont}
 
 
 \renewcommand{\cfttoctitlefont}{}
 \renewcommand{\contentsname}{}
 \setlength{\cftbeforetoctitleskip}{0pt}
 \setlength{\cftaftertoctitleskip}{0pt}
+\renewcommand{\cftsecfont}{\normalfont\fontsize{11pt}{13.7pt}\selectfont}
+\setlength{\cftbeforesubsecskip}{-5pt}          % default is usually ~1pt
+\renewcommand{\cftdotsep}{1.5}
 
 
 % Redefine the table of contents heading using titlesec
@@ -85,15 +92,15 @@
   {\centering\fontsize{20pt}{16pt}}                % Center the whole title
   {}                          % No label
   {0pt}                       % No separation
-  {\headings}                 % Our font wrapper
+  {\headingBodyFont}                 % Our font wrapper
 
 
 % Front matter environments
 \newcommand{\Intro}[1]{
   \newpage
     \thispagestyle{plain}
-  \section*{Introduction}
-  \vspace*{30pt}
+      {\centering\fontsize{23pt}{28pt}\selectfont\Art{I}ntroduction \par}
+  \vspace{30pt}
   \addcontentsline{toc}{subsection}{\protect\itshape Introduction}
   #1
 }
@@ -101,8 +108,8 @@
 \newcommand{\AboutEdition}[1]{
   \newpage
     \thispagestyle{plain}
-  \section*{About This Edition}
-    \vspace*{30pt}
+    {\centering\fontsize{23pt}{28pt}\selectfont\Art{A}bout This Edition \par}
+    \vspace{30pt}
   \addcontentsline{toc}{subsection}{\protect\itshape About This Edition}
   #1
 }
@@ -110,8 +117,7 @@
 \newcommand{\DramatisPersonae}[1]{
   \newpage
     \thispagestyle{plain}
-
-  \section*{Dramatis Personae}
+      {\centering\fontsize{23pt}{28pt}\selectfont\Art{D}ramatis Personae \par}
   \addcontentsline{toc}{subsection}{\protect\itshape Dramatis Personae}
   #1
   

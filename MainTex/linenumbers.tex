@@ -13,9 +13,7 @@
   \fi
 }
 
-% Boolean flag for whether we're in a split state
-\newif\ifinsplit
-\insplitfalse
+\newcounter{split}
 
 % \split command sets 'a' and activates split mode
 
@@ -23,15 +21,40 @@
 \newlength{\splitwidth}
 
 \def\split#1\par{%
-  \gdef\linenosuffix{a}%
-  \insplittrue
+  %\gdef\linenosuffix{a}%
+  \stepcounter{split}             % Increment by 1
+  \addtocounter{linenumber}{-1}
+  \ifnum\value{split}=1
+    \stepcounter{linenumber}
+  \fi
+  \sbox{\splitbox}{#1}
+  \ifdim \dimexpr\splitwidth + \wd\splitbox > 0.95\textwidth
+  \setlength{\splitwidth}{\dimexpr 0.9\textwidth - \wd\splitbox\relax} \fi
+  \hspace{\splitwidth} #1 \gdef\linenosuffix{\alph{split}}%
   \par
-    #1%
+  \ifnum\value{split}=1
+    \setlength{\splitwidth}{\wd\splitbox}
+  \else
+    \setlength{\splitwidth}{\dimexpr\splitwidth + \wd\splitbox\relax}
+  \fi
+}
+
+\def\splita#1\par{%
+  %\gdef\linenosuffix{a}%
+  \setlength{\splitwidth}{0pt}
+  \setcounter{split}{0}
+  \stepcounter{split}             % Increment by 1
+  \addtocounter{linenumber}{-1}
+  \stepcounter{linenumber}
+  \hspace{\splitwidth} #1 \gdef\linenosuffix{\alph{split}}%
+  \par
   \sbox{\splitbox}{#1}
   \setlength{\splitwidth}{\wd\splitbox}
 }
 
+\setlength\linenumbersep{-10pt}
 
-\setlength\linenumbersep{-20pt}
+\renewcommand{\linenumberfont}{\normalfont\fontsize{9pt}{19pt}\selectfont\color{gray}}
 
-\renewcommand{\linenumberfont}{\normalfont\small\bfseries\color{gray}}
+
+

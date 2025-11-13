@@ -5,16 +5,16 @@
 
 % Define a length for the radius (optional, for easy tuning)
 \newlength{\pageNumOuterRadius}
-\setlength{\pageNumOuterRadius}{0.45cm}
+\setlength{\pageNumOuterRadius}{0.36cm}
 \newlength{\pageNumInnerRadius}
-\setlength{\pageNumInnerRadius}{0.35cm}
+\setlength{\pageNumInnerRadius}{0.3cm}
 
 % Define the fancy page number command
 \newcommand{\fancyPageNumber}[1]{%
   \begin{tikzpicture}[baseline=(number.base)]
     \draw[very thick, gray!30] (0,0) circle (\pageNumOuterRadius);
     \fill[gray!30] (0,0) circle (\pageNumInnerRadius);
-    \node[text=black] (number) at (0,0) {\small #1};
+    \node[text=black] (number) at (0,0) {\fontsize{8.5pt}{12pt}\selectfont #1};
   \end{tikzpicture}%
 }
 
@@ -51,13 +51,16 @@
 }
 
 
-% Define the custom pagestyle 'shakespeare'
 \fancypagestyle{shakespeare}{%
   \fancyhf{}%
   \fancyfoot[C]{\fancyPageNumber{\thepage}}%
-  \fancyhead[CE]{\MakeUppercase{\@title}}% <-- uppercase here 
+  \fancyhead[CE]{%
+    \fontsize{8pt}{10pt}\selectfont
+    \textls[90]{\toggletrue{headertitle}\MakeUppercase{\titlespecial}\togglefalse{headertitle}}%
+  }%
   \fancyhead[CO]{%
-        ACT \theact, SCENE \thescene
+    \fontsize{8pt}{10pt}\selectfont
+    \textls[90]{ACT \theact, SCENE \thescene}%
   }%
   \renewcommand{\headrulewidth}{0pt}%
   \renewcommand{\footrulewidth}{0pt}%

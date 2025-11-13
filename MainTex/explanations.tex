@@ -1,13 +1,26 @@
 %%%%%%%%%%%%%%%%%% Glossary terms
 
-%\RequirePackage{stackengine}
+\RequirePackage{stackengine}
 \RequirePackage{xcolor}
 
-\usetikzlibrary{positioning}
+\def\useanchorwidth{T}
+\def\stacktype{L}
+
+\newcommand{\explainfont}[1]{\fontsize{8pt}{7pt}\selectfont\textcolor{gray}{\smash{#1}}}
+
+\def\Lstackgap{8pt}
 
 \newcommand{\explain}[2]{%
-  \tikz[baseline=(t.base)]{
-    \node[inner sep=0pt, outer sep=0pt] (t) {\textbf{#1}};
-    \node[overlay,font=\scriptsize\color{gray}, anchor = north, yshift=-0.2ex] at (t.south) {#2};
-  }%
+  \def\stackalignment{c}%
+  \stackunder{\textbf{#1}}{\explainfont{#2}}%
+}
+
+\newcommand{\explainend}[2]{%
+  \def\stackalignment{r}%
+  \stackunder{#1}{\makebox[0pt]{\explainfont{(#2)}}}%
+}
+
+\newcommand{\explainstart}[2]{%
+  \def\stackalignment{c}%
+  \stackunder{\textbf{#1}}{\explainfont{#2}}%
 }

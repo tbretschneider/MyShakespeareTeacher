@@ -16,7 +16,7 @@
 % Scene structure
 \newcounter{act}
 \newcounter{scene}[act]  % scene resets when act increments
-\newcounter{stagedirection}[act]
+\newcounter{stagedirection}[scene]
 
 \newif\iffirstscene
 \firstscenetrue
@@ -48,13 +48,13 @@
 \else
  \EndScene
 \fi
+  \clearpage
   \stepcounter{scene}%
-  \cleardoublepage
   \begin{nolinenumbers}
-  \makebox[\textwidth][c]{%
-  \fontsize{31pt}{30pt}\selectfont\headings{Act \theact, Scene \thescene}\par
+  \noindent \makebox[\textwidth][c]{%
+  \fontsize{31pt}{30pt}\selectfont{\headingCapFont A}{\headingBodyFont ct \theact, }{\headingCapFont S}{\headingBodyFont cene \thescene}\par
 }
-    \vspace*{25pt}
+    \vspace{25pt}
     \thispagestyle{plain}
   \end{nolinenumbers}
   \resetlinenumber
@@ -62,9 +62,10 @@
   \settowidth{\actwidth}{\textbf{Act \theact,}}
   \ifnum\value{scene}=1
   \ifprologue
-    \addcontentsline{toc}{subsection}{Scene \thescene}%
+    \addcontentsline{toc}{subsection}{Scene \thescene }%
   \else
-    \addcontentsline{toc}{subsection}{\protect\PrintAct{Act \theact,\;\ }Scene \thescene}%
+    \addtocontents{toc}{\protect\vspace{6pt}}%
+    \addcontentsline{toc}{subsection}{\protect\PrintAct{Act \theact,\;\ }Scene \thescene }%
     \firstscenefalse
     \fi
   \else
@@ -80,16 +81,17 @@
 \fi
   \cleardoublepage
   \begin{nolinenumbers}
-  \makebox[\textwidth][c]{%
-  \fontsize{31pt}{30pt}\selectfont\headings{Act \theact, Prologue}\par
+  \noindent \makebox[\textwidth][c]{%
+  \fontsize{31pt}{30pt}\selectfont {\headingCapFont A}{\headingBodyFont ct \theact, }{\headingCapFont P}{\headingBodyFont rologue}\par
 }
-    \vspace*{25pt}
+    \vspace{25pt}
     \thispagestyle{plain}
   \end{nolinenumbers}
   \resetlinenumber
   % TOC entries
   \settowidth{\actwidth}{\textbf{Act \theact,}}
-    \addcontentsline{toc}{subsection}{\protect\PrintAct{Act \theact,\;\ }Prologue}%
+    \addtocontents{toc}{\protect\vspace{6pt}}%
+    \addcontentsline{toc}{subsection}{\protect\PrintAct{Act \theact,\;\ }Prologue }%
     \firstscenefalse
     \prologuetrue
 }
@@ -98,25 +100,6 @@
 
 \setlength{\parskip}{0pt}  % 1em vertical space between paragraphs
 
-% Dialogue
-\NewDocumentCommand{\Character}{m}{
-\vspace*{5pt}
-\ifinsplit
-    \gdef\linenosuffix{a}%
-\fi
-\par
-\begin{nolinenumbers}
-\noindent\fontsize{11pt}{18pt}\selectfont\textit{\textbf{#1.}}\quad \par
-\end{nolinenumbers}
-\ifinsplit
-    \addtocounter{linenumber}{-1}
-    \gdef\linenosuffix{b}%
-    \hspace{\splitwidth}
-    \insplitfalse
-\else
-    \par
-\fi
-}
 
 \input{stagedirs}
 
@@ -127,14 +110,25 @@
 
 \newcommand{\EndScene}{%
   \begin{nolinenumbers}
-  \begin{center}
-    \pgfornament[width=2cm]{87} % You can pick another number from the pgfornament catalog
-  \end{center}
+\begin{center}
+  \includegraphics[width=1.11cm]{./images/SceneEnd.pdf}
+\end{center}
   \end{nolinenumbers}
 }
 
 
 %%%%%%%%%%%%%%%%%%%
+
+\RequirePackage{needspace}
+
+% Dialogue
+\NewDocumentCommand{\Character}{m}{
+\Needspace{2cm}
+\vspace{5pt}
+\begin{nolinenumbers}
+\noindent\fontsize{11pt}{18pt}\selectfont\textit{\textbf{\MakeUppercase{#1}}}
+\end{nolinenumbers}
+}
 
 \input{headersfooters}
 
@@ -152,3 +146,26 @@
 \AtBeginDocument{%
   \fontsize{11pt}{19pt}\selectfont
 }
+
+\RequirePackage{microtype}       % Professional microtypography (kerning, protrusion)
+
+%\RequirePackage{parskip}         % Better paragraph spacing (if appropriate)
+
+%%%%%%%%%%% Debugging
+
+%\def\vspace#1{%\
+%\begin{nolinenumbers}%
+%{\color{red}\rule{1pt}{\dimexpr#1*-1}}%
+%{\color{green}\rule{1pt}{#1}}\end{nolinenumbers}%
+%}
+
+%\RequirePackage{lua-visual-debug}
+
+\definecolor{gray}{gray}{0.5}
+
+\newif\ifbigcover
+\bigcoverfalse
+\newif\ifsmallcover
+\smallcoverfalse
+\newif\ifheadertitle
+\headertitlefalse

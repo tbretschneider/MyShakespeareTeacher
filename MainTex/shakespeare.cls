@@ -20,13 +20,13 @@
 %%%%%%%%%%%%%%%%%%%%% Fonts %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\setmainfont{Garamond Premier Pro .ttf}[
+\setmainfont{GaramondPremierPro.ttf}[
   Path = ./fonts/, % directory containing the font file (optional)
   Extension = .ttf,
   UprightFont = *Regular,
   BoldFont = *Semibold,
   ItalicFont = *Italic,
-  BoldItalicFont = Garamond Premier Pro Semibold Caption.otf
+  BoldItalicFont = GaramondPremierProSemiboldCaption.otf
 ]
 
 % Our font for uppercase letters
@@ -37,7 +37,7 @@
   Path=./fonts/, % adjust this if needed
   Extension = .otf,
   UprightFont = *, % optional,
-  Scale = 1.4
+  Scale = 1.25
 ]
 
 \newfontface\headingBodyFont{LibreBaskerville-Regular.otf}[
@@ -46,38 +46,4 @@
   UprightFont = *
 ]
 
-\XeTeXinterchartokenstate=1
-\newXeTeXintercharclass \uppercaseclass
-
-% Assign the new class to all Latin capital letters
-\@tempcnta=`\A
-\loop\unless\ifnum\@tempcnta>`\Z
-  \XeTeXcharclass \@tempcnta \uppercaseclass
-  \advance \@tempcnta by 1
-\repeat
-
-% Setup font change
-
-\newcommand{\EnableUppercaseEffect}{
-  \XeTeXinterchartokenstate=1
-  \XeTeXinterchartoks 0 \uppercaseclass = {\begingroup\headingCapFont}
-  \XeTeXinterchartoks \uppercaseclass 0 = {\endgroup}
-  \XeTeXinterchartoks 4095 \uppercaseclass = {\begingroup\headingCapFont}
-  \XeTeXinterchartoks \uppercaseclass 4095 = {\endgroup}
-}
-
-% 2) Inactive: interchar tokens do nothing
-\newcommand{\DisableUppercaseEffect}{
-  \XeTeXinterchartokenstate=1
-  \XeTeXinterchartoks 0 \uppercaseclass = {}
-  \XeTeXinterchartoks \uppercaseclass 0 = {}
-  \XeTeXinterchartoks 4095 \uppercaseclass = {}
-  \XeTeXinterchartoks \uppercaseclass 4095 = {}
-}
-
-\newcommand{\headings}[1]{%
-  {\EnableUppercaseEffect
-    \headingBodyFont   #1%
-   \DisableUppercaseEffect
-  }%
-}
+\newcommand{\Art}[1]{{\headingCapFont #1}}
